@@ -3,7 +3,6 @@
   # Home configuration flake using home-manager
   flake.modules.homeManager.homeMab =
     {
-      config,
       pkgs,
       ...
     }:
@@ -12,6 +11,7 @@
       imports = [
         self.modules.homeManager.stablePkgs
         self.modules.homeManager.mabBraveOrigin
+        inputs.helium-flake.homeModules.default
       ];
 
       # Set user/directory options
