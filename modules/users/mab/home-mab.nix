@@ -34,6 +34,18 @@
         cowsay
       ];
 
+      # Helium Browser
+      programs.helium = {
+        enable = true;
+        policies = {
+          "BrowserSignin" = 0;
+          "PasswordManagerEnabled" = false;
+          "SyncDisabled" = true;
+          "SpellcheckEnabled" = true;
+          "SpellcheckLanguage" = [ "en-US" ];
+        };
+      };
+
       fonts.fontconfig.enable = true;
 
       # These files end up as symlinks in $HOME
