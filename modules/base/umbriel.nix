@@ -93,6 +93,17 @@
           "Mod+Shift+M" = "window-toggle-maximize-to-edges";
           "Mod+O" = "overview-toggle";
 
+          # Move Windows
+          "Mod+R" = "window-cycle-primary-extent";
+          "Mod+Shift+R" = "window-cycle-primary-extent-back";
+          "Mod+Shift+Left" = "column-move-left";
+          "Mod+Shift+Right" = "column-move-right";
+          "Mod+Shift+WheelUp" = "column-move-left";
+          "Mod+Shift+WheelDown" = "column-move-right";
+          "Mod+Shift+Down" = "window-move-or-workspace-down";
+          "Mod+Shift+Up" = "window-move-or-workspace-up";
+          "Mod+Shift+L" = "window-move-to-output-next";
+
           # Focus
           "Mod+Left" = "window-focus-left";
           "Mod+Right" = "window-focus-right";
@@ -102,14 +113,6 @@
           "Mod+End" = "column-focus-last";
           "Mod+WheelUp" = "window-focus-left";
           "Mod+WheelDown" = "window-focus-right";
-
-          # Columns (scrolling layout)
-          "Mod+R" = "window-cycle-primary-extent";
-          "Mod+Shift+R" = "window-cycle-primary-extent-back";
-          "Mod+Shift+Left" = "column-move-left";
-          "Mod+Shift+Right" = "column-move-right";
-          "Mod+Shift+WheelUp" = "column-move-left";
-          "Mod+Shift+WheelDown" = "column-move-right";
 
           # Workspaces & outputs
           "Mod+1" = "workspace-switch 1";
@@ -199,6 +202,7 @@
             match.app_id = [
               "^brave.*$"
               ".*FreeTube"
+              ".*OpenTubeX"
             ];
             default_maximize = true;
           }
