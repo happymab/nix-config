@@ -8,6 +8,7 @@
       vscode
       podman
       virtualization
+      android
     ];
 
     # Import separate Home-Manager modules
