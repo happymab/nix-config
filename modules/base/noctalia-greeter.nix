@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.noctaliaGreeter = { pkgs, lib, ... }: {
+  flake.modules.nixos.noctaliaGreeter = { ... }: {
     services.displayManager.noctalia-greeter = {
       enable = true;
       settings = {
@@ -13,16 +13,5 @@
     # greetd's PAM service — replaces the sddm/login kwallet hook
     security.pam.services.greetd.kwallet.enable = true;
 
-    # Packages for kwallet integration
-    environment.systemPackages = with pkgs.kdePackages; [
-      ksshaskpass # Unlock ssh keys
-      kwallet-pam # PAM manager
-      kdialog # Show dialog boxes
-    ];
-
-    environment.variables = {
-      SSH_ASKPASS = lib.mkForce "/run/current-system/sw/bin/ksshaskpass";
-      SSH_ASKPASS_REQUIRE = lib.mkDefault "prefer";
-    };
   };
 }

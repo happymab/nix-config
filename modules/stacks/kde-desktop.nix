@@ -4,6 +4,8 @@
 
     imports = with self.modules.nixos; [
       baseSystem
+      sddm
+      sessionTools
       kde
     ];
 

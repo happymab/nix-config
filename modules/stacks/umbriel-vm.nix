@@ -5,6 +5,7 @@
     imports = with self.modules.nixos; [
       baseVm
       noctaliaGreeter
+      sessionTools
       kde
       umbriel
       noctalia

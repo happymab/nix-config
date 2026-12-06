@@ -5,6 +5,7 @@
     imports = with self.modules.nixos; [
       baseVm
       sddm
+      sessionTools
       kde
     ];
 
