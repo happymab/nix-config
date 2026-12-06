@@ -4,6 +4,7 @@
 
     imports = with self.modules.nixos; [
       baseVm
+      noctaliaGreeter
       kde
       umbriel
       noctalia
