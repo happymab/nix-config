@@ -123,6 +123,7 @@
           "noctalia/umbriel-companion"
           "prponkshe/umbriel-displays"
           "icefish/phone-connect"
+          "noctalia/screen_recorder"
         ];
 
         plugin_settings = {
