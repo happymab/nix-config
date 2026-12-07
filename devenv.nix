@@ -1,4 +1,9 @@
-{ pkgs, lib, config, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 {
   # --- Environment Variables ---
@@ -14,18 +19,18 @@
   packages = with pkgs; [
     # Nix Tooling
     nix
-    nixfmt-rfc-style
-    deadnix               # Dead code removal
-    statix                # Linting
-    nixpkgs-fmt           # Alternative formatter
+    deadnix # Dead code removal
+    statix # Linting
+    nixfmt-rfc-style # Formatter
+    # nixpkgs-fmt           # Alternative formatter
+    # alejandra             # Alternative formatter
 
     # Language servers
-    nil                   # Nix language server
-    nixd                  # Alternative/experimental Nix LSP
+    nil # Nix language server
+    nixd # Alternative/experimental Nix LSP
 
     # Utilities
-    alejandra             # Another formatter (optional)
-    jq                    # Parse JSON from nix commands
+    jq # Parse JSON from nix commands
   ];
 
 }
