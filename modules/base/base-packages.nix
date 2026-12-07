@@ -7,12 +7,6 @@
     programs = {
       # Install firefox.
       firefox.enable = true;
-
-      # Screen recorder with minimal impact on system performance
-      gpu-screen-recorder = {
-        enable = true;
-        ui.enable = true;
-      };
     };
 
     # List packages installed in system profile
