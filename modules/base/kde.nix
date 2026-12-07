@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.kde = { pkgs, lib, ... }: {
+  flake.modules.nixos.kde = { ... }: {
 
     # Enable KDE Plasma
     services.desktopManager.plasma6.enable = true;
