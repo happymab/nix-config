@@ -29,6 +29,8 @@
       gnutar
       gzip
       nh
+      fastfetch
+      microfetch
     ];
 
     # Install default fonts
