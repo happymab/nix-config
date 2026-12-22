@@ -1,4 +1,4 @@
-{
+{ self, inputs, ... }: {
   flake.modules.nixos.noctaliaGreeter = { ... }: {
     services.displayManager.noctalia-greeter = {
       enable = true;
