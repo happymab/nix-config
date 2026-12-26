@@ -29,7 +29,7 @@
       # ── Additional modules ────────────────────────────────────
       self.modules.nixos.devTools
       self.modules.nixos.vscode
-      self.modules.nixos.facebook
+      self.modules.nixos.socialApps
 
     ];
 
