@@ -28,6 +28,7 @@
 
       # ── Additional modules ────────────────────────────────────
       self.modules.nixos.ledgerLive
+      self.modules.nixos.socialApps
     ];
 
     # Disko drive definition
