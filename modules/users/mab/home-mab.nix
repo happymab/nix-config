@@ -11,6 +11,7 @@
       imports = [
         self.modules.homeManager.stablePkgs
         self.modules.homeManager.mabBraveOrigin
+        self.modules.homeManager.facebook
         inputs.helium-flake.homeModules.default
       ];
 
