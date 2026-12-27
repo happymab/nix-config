@@ -143,6 +143,6 @@ let
 
 in
 {
-  flake.modules.nixos.HeliumWebapps = mkHeliumWebapps { isHome = false; };
-  flake.modules.homeManager.HeliumWebapps = mkHeliumWebapps { isHome = true; };
+  flake.modules.nixos.heliumWebapps = mkHeliumWebapps { isHome = false; };
+  flake.modules.homeManager.heliumWebapps = mkHeliumWebapps { isHome = true; };
 }

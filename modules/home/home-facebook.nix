@@ -2,7 +2,7 @@
   flake.modules.homeManager.facebook = { pkgs, ... }: {
 
     # home-manager
-    imports = [ self.modules.homeManager.HeliumWebapps ];
+    imports = [ self.modules.homeManager.heliumWebapps ];
     programs.helium-webapps = {
       enable = true;
       extraFlags = [ "--enable-features=WebRTCPipeWireCapturer" ];
