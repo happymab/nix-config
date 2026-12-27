@@ -117,8 +117,9 @@ let
       };
 
       config = lib.mkMerge [
-        # Overlay must live inside `config`, not at the module top level.
-        (lib.mkIf cfg.enable {
+        # Overlays belong on the NixOS side: with home-manager.useGlobalPkgs
+        # the HM pkgs is the NixOS pkgs, so pkgs.helium is visible there too.
+        (lib.mkIf (cfg.enable && !isHome) {
           nixpkgs.overlays = [ inputs.helium-flake.overlays.default ];
         })
 
