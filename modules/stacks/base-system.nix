@@ -23,7 +23,6 @@
       self.modules.nixos.locale
       self.modules.nixos.basePackages
       self.modules.nixos.flatpak
-      self.modules.nixos.webapps
       self.modules.nixos.heliumWebapps
     ];
 
