@@ -1,11 +1,15 @@
-{ self, inputs, ... }:
+{
+  self,
+  inputs,
+  config,
+  ...
+}:
 
 let
   # One module body, exposed for both module systems.
   mkHeliumWebapps =
     { isHome }:
     {
-      config,
       lib,
       pkgs,
       ...
