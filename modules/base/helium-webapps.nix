@@ -2,7 +2,14 @@
 
 let
   # One module body, exposed for both module systems.
-  mkHeliumWebapps = { isHome }: { config, lib, pkgs, ... }:
+  mkHeliumWebapps =
+    { isHome }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
 
     let
       cfg = config.programs.helium-webapps;
@@ -44,7 +51,8 @@ let
         };
       };
 
-      mkWebapp = app:
+      mkWebapp =
+        app:
         let
           name = app.name;
           launcher = pkgs.writeShellScriptBin name ''
@@ -68,7 +76,10 @@ let
         in
         pkgs.symlinkJoin {
           name = "helium-webapp-${name}";
-          paths = [ launcher desktop ];
+          paths = [
+            launcher
+            desktop
+          ];
         };
 
       installed = map mkWebapp cfg.apps;
@@ -97,7 +108,7 @@ let
           type = lib.types.str;
           # ''${ is Nix escaping for a literal ${: the shell expands it at
           # runtime, so the path stays per-user without an xdg option.
-          default = "''${XDG_DATA_HOME:-$HOME/.local/share}/helium-webapps";
+          default = "\${XDG_DATA_HOME:-$HOME/.local/share}/helium-webapps";
           description = "Base directory for per-app Chromium profiles.";
         };
 
@@ -109,9 +120,7 @@ let
 
       config = lib.mkMerge [
         (lib.mkIf (cfg.enable && cfg.apps != [ ]) (
-          if isHome
-          then { home.packages = installed; }
-          else { environment.systemPackages = installed; }
+          if isHome then { home.packages = installed; } else { environment.systemPackages = installed; }
         ))
 
         # The flake's helium wrapper only adds --ozone-platform-hint=auto
