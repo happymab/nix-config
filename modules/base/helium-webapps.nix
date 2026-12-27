@@ -104,8 +104,6 @@ let
 
         dataDir = lib.mkOption {
           type = lib.types.str;
-          # ''${ is Nix escaping for a literal ${: the shell expands it at
-          # runtime, so the path stays per-user without an xdg option.
           default = "\${XDG_DATA_HOME:-$HOME/.local/share}/helium-webapps";
           description = "Base directory for per-app Chromium profiles.";
         };
@@ -119,9 +117,6 @@ let
       config = lib.mkMerge [
         # Overlay belongs on the NixOS side only: with
         # home-manager.useGlobalPkgs the HM instance shares the NixOS pkgs,
-        # so it sees pkgs.helium from there and must not add its own overlay.
-        # Unconditional on cfg.enable — `pkgs.helium` is forced eagerly by
-        # the HM instance (e.g. man-db's manpath), even with no apps defined.
         (lib.mkIf (!isHome) {
           nixpkgs.overlays = [ inputs.helium-flake.overlays.default ];
         })
