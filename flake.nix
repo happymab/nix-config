@@ -3,7 +3,7 @@
     # unstable channel as default
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # stable channel as additional input
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # Split your flake.nix into focused units and take care of system
     flake-parts.url = "github:hercules-ci/flake-parts";
