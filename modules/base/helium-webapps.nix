@@ -86,8 +86,6 @@ let
     in
 
     {
-      nixpkgs.overlays = [ inputs.helium.overlays.default ];
-
       options.programs.helium-webapps = {
         enable = lib.mkEnableOption "Helium-based desktop web apps";
 
@@ -119,6 +117,11 @@ let
       };
 
       config = lib.mkMerge [
+        # Overlay must live inside `config`, not at the module top level.
+        (lib.mkIf cfg.enable {
+          nixpkgs.overlays = [ inputs.helium.overlays.default ];
+        })
+
         (lib.mkIf (cfg.enable && cfg.apps != [ ]) (
           if isHome then { home.packages = installed; } else { environment.systemPackages = installed; }
         ))
