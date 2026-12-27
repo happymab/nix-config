@@ -119,7 +119,7 @@ let
       config = lib.mkMerge [
         # Overlay must live inside `config`, not at the module top level.
         (lib.mkIf cfg.enable {
-          nixpkgs.overlays = [ inputs.helium.overlays.default ];
+          nixpkgs.overlays = [ inputs.helium-flake.overlays.default ];
         })
 
         (lib.mkIf (cfg.enable && cfg.apps != [ ]) (
