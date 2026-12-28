@@ -55,7 +55,7 @@ let
         app:
         let
           name = app.name;
-          class = "chrome-${lib.escapeShellArg name}__-Default";
+          class = "helium-webapp-${lib.escapeShellArg name}__-Default";
           launcher = pkgs.writeShellScriptBin name ''
             exec ${lib.getExe cfg.package} \
               --app=${lib.escapeShellArg app.url} \
