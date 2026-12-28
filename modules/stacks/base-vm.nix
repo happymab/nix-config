@@ -9,6 +9,9 @@
       # Packages from stable channel
       self.modules.nixos.stablePkgs
 
+      # Overlays
+      self.modules.nixos.overlays
+
       # Base modules
       self.modules.nixos.nixConfig
       self.modules.nixos.networking
@@ -21,9 +24,6 @@
       self.modules.nixos.flatpak
       self.modules.nixos.heliumWebapps
     ];
-
-    # Common overlays
-
   };
 
 }

@@ -9,6 +9,9 @@
       # Packages from stable channel
       self.modules.nixos.stablePkgs
 
+      # Overlays
+      self.modules.nixos.overlays
+
       # Base modules
       self.modules.nixos.nixConfig
       self.modules.nixos.networking
@@ -25,26 +28,6 @@
       self.modules.nixos.flatpak
       self.modules.nixos.heliumWebapps
     ];
-
-    # Common overlays
-    nixpkgs.overlays = [
-
-      # Temporary: proton-vpn from commit 2fbe668
-      (
-        final: prev:
-        let
-          pinned = import inputs.nixpkgs-pin {
-            system = prev.stdenv.hostPlatform.system;
-            config = prev.config;
-          };
-        in
-        {
-          proton-vpn = pinned.proton-vpn;
-          devenv = pinned.devenv;
-        }
-      )
-    ];
-
   };
 
 }

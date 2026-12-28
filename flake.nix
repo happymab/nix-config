@@ -4,6 +4,11 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # stable channel as additional input
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+    # master branch for pinning fixes that are in master
+    nixpkgs-master.url = "github:nixos/nixpkgs/master";
+
+    # Temporary pin: proton-vpn from this exact nixpkgs commit
+    nixpkgs-pin.url = "github:nixos/nixpkgs/2fbe668c37e4f803b9c67482a09bb44b6562fc8e";
 
     # Split your flake.nix into focused units and take care of system
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -61,10 +66,6 @@
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Temporary pin: proton-vpn from this exact nixpkgs commit
-    nixpkgs-pin.url = "github:nixos/nixpkgs/2fbe668c37e4f803b9c67482a09bb44b6562fc8e";
-
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
