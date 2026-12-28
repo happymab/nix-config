@@ -27,6 +27,23 @@
     ];
 
     # Common overlays
+    nixpkgs.overlays = [
+
+      # Temporary: proton-vpn from commit 2fbe668
+      (
+        final: prev:
+        let
+          pinned = import inputs.nixpkgs-pin {
+            system = prev.stdenv.hostPlatform.system;
+            config = prev.config;
+          };
+        in
+        {
+          proton-vpn = pinned.proton-vpn;
+          devenv = pinned.devenv;
+        }
+      )
+    ];
 
   };
 

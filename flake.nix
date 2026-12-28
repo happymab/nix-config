@@ -62,6 +62,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Temporary pin: proton-vpn from this exact nixpkgs commit
+    nixpkgs-pin.url = "github:nixos/nixpkgs/2fbe668c37e4f803b9c67482a09bb44b6562fc8e";
+
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
