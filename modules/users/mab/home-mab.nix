@@ -37,6 +37,15 @@
         cowsay
       ];
 
+      # Webapps
+      programs.webapps = {
+        enable = true;
+        package = pkgs.helium;
+        extraFlags = [ "--enable-features=WebRTCPipeWireCapturer" ];
+        apps = [
+        ];
+      };
+
       # Helium Browser
       programs.helium = {
         enable = true;

@@ -4,6 +4,7 @@
 
     # Common overlays
     nixpkgs.overlays = [
+      inputs.helium-flake.overlays.default
 
       # Temporary: proton-vpn and devenv from master branch
       (
