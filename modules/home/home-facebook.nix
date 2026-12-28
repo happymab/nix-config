@@ -1,14 +1,13 @@
 { self, inputs, ... }: {
-  flake.modules.homeManager.facebook = { pkgs, ... }: {
+  flake.modules.homeManager.facebook = { ... }: {
 
     # home-manager
-    imports = [ self.modules.homeManager.heliumWebapps ];
     programs.helium-webapps = {
       enable = true;
       extraFlags = [ "--enable-features=WebRTCPipeWireCapturer" ];
       apps = [
         {
-          name = "facebook";
+          name = "facebook.com";
           desktopName = "Facebook";
           url = "https://facebook.com";
           icon = "${self}/assets/icons/facebook.svg";
