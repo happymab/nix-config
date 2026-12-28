@@ -310,7 +310,23 @@
         "type": "github"
       }
     },
-    "nixpkgs-proton-pin": {
+    "nixpkgs-master": {
+      "locked": {
+        "lastModified": 1798460343,
+        "narHash": "sha256-E1feyw6KowI57KqIPNVqj9OW0qR6NDv/YtP9Y4g7/FI=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "9b36dcb3b96b6ef7b612fb3bf90d4db873390241",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-pin": {
       "locked": {
         "lastModified": 1798317028,
         "narHash": "sha256-t6a0QYctxd1+31LMlTx8uXsrwnpudSOqCgtIUicqqlY=",
@@ -412,7 +428,8 @@
         "nix-amd-ai": "nix-amd-ai",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-proton-pin": "nixpkgs-proton-pin",
+        "nixpkgs-master": "nixpkgs-master",
+        "nixpkgs-pin": "nixpkgs-pin",
         "nixpkgs-stable": "nixpkgs-stable",
         "noctalia": "noctalia",
         "umbriel": "umbriel"
