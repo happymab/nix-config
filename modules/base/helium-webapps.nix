@@ -55,11 +55,12 @@ let
         app:
         let
           name = app.name;
+          class = "chrome-${lib.escapeShellArg name}__-Default";
           launcher = pkgs.writeShellScriptBin name ''
             exec ${lib.getExe cfg.package} \
               --app=${lib.escapeShellArg app.url} \
               --user-data-dir="${app.dataDir}/${name}" \
-              --class=${lib.escapeShellArg name} \
+              --class=${class} \
               ${lib.escapeShellArgs (cfg.extraFlags ++ app.extraFlags)} \
               "$@"
           '';
@@ -70,7 +71,7 @@ let
             exec = "${launcher}/bin/${name}";
             icon = if builtins.isPath app.icon then toString app.icon else app.icon;
             categories = app.categories;
-            startupWMClass = name;
+            startupWMClass = class;
             terminal = false;
           };
         in
