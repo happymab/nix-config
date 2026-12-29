@@ -20,6 +20,7 @@
       self.modules.nixos.shell
       self.modules.nixos.audio
       self.modules.nixos.locale
+      self.modules.nixos.services
       self.modules.nixos.basePackages
       self.modules.nixos.flatpak
       self.modules.nixos.heliumWebapps

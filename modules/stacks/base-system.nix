@@ -22,8 +22,8 @@
       self.modules.nixos.firmware
       self.modules.nixos.shell
       self.modules.nixos.audio
-      self.modules.nixos.input
       self.modules.nixos.locale
+      self.modules.nixos.services
       self.modules.nixos.basePackages
       self.modules.nixos.flatpak
     ];
