@@ -11,6 +11,7 @@
       imports = [
         self.modules.homeManager.stablePkgs
         self.modules.homeManager.mabBraveOrigin
+        self.modules.homeManager.mabBrowserProfiles
         self.modules.homeManager.webapps
         self.modules.homeManager.facebook
         self.modules.homeManager.protonWebapps
