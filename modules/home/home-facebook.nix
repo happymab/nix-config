@@ -2,7 +2,6 @@
   flake.modules.homeManager.facebook = { ... }: {
 
     # home-manager
-    # programs.helium-webapps = {
     programs.webapps = {
       enable = true;
       apps = [
