@@ -14,6 +14,7 @@
         self.modules.homeManager.mabBrowserProfiles
         self.modules.homeManager.webapps
         self.modules.homeManager.facebook
+        self.modules.homeManager.whatsapp
         self.modules.homeManager.protonWebapps
         inputs.helium-flake.homeModules.default
       ];
