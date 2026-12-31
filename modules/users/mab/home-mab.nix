@@ -12,10 +12,7 @@
         self.modules.homeManager.stablePkgs
         self.modules.homeManager.mabBraveOrigin
         self.modules.homeManager.mabBrowserProfiles
-        self.modules.homeManager.webapps
-        self.modules.homeManager.facebook
-        self.modules.homeManager.whatsapp
-        self.modules.homeManager.protonWebapps
+        self.modules.homeManager.mabWebapps
         inputs.helium-flake.homeModules.default
       ];
 
@@ -38,15 +35,6 @@
         # Miscellaneous
         cowsay
       ];
-
-      # Webapps
-      programs.webapps = {
-        enable = true;
-        package = pkgs.helium;
-        extraFlags = [ "--enable-features=WebRTCPipeWireCapturer" ];
-        apps = [
-        ];
-      };
 
       # Helium Browser
       programs.helium = {
