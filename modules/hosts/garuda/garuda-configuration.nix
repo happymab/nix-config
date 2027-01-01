@@ -28,7 +28,6 @@
 
       # ── Additional modules ────────────────────────────────────
       self.modules.nixos.ledgerLive
-      self.modules.nixos.winboat
     ];
 
     # Disko drive definition
