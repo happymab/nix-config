@@ -10,7 +10,6 @@
 
       imports = [
         self.modules.homeManager.stablePkgs
-        self.modules.homeManager.mabBraveOrigin
         self.modules.homeManager.mabBrowserProfiles
         self.modules.homeManager.mabWebapps
         inputs.helium-flake.homeModules.default
