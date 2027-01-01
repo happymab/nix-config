@@ -11,7 +11,7 @@
       imports = [
         self.modules.homeManager.stablePkgs
         self.modules.homeManager.mabBrowserProfiles
-        self.modules.homeManager.mabWebapps
+        self.modules.homeManager.commonWebapps
         inputs.helium-flake.homeModules.default
       ];
 
