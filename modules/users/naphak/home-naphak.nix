@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ self, inputs, ... }: {
 
   # Home configuration flake using home-manager
   flake.modules.homeManager.homeNaphak =
@@ -10,7 +10,9 @@
 
       imports = [
         self.modules.homeManager.stablePkgs
-        self.modules.homeManager.naphakBraveOrigin
+        self.modules.homeManager.naphakBrowserProfiles
+        self.modules.homeManager.commonWebapps
+        inputs.helium-flake.homeModules.default
       ];
 
       # Set user/directory options
@@ -32,6 +34,18 @@
         # Miscellaneous
         cowsay
       ];
+
+      # Helium Browser
+      programs.helium = {
+        enable = true;
+        policies = {
+          "BrowserSignin" = 0;
+          "PasswordManagerEnabled" = false;
+          "SyncDisabled" = true;
+          "SpellcheckEnabled" = true;
+          "SpellcheckLanguage" = [ "en-US" ];
+        };
+      };
 
       fonts.fontconfig.enable = true;
 
