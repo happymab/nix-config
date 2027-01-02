@@ -11,6 +11,7 @@
 
     # List packages installed in system profile
     environment.systemPackages = with pkgs; [
+      brave-origin
       git
       vim
       wget
